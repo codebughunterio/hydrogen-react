@@ -10,7 +10,9 @@ import {
   Image as ShopifyImage,
   type StorefrontApiResponseOk,
   useShop,
+  AnalyticsPageType,
 } from '@shopify/storefront-kit-react';
+import Link from 'next/link';
 
 export const getServerSideProps: GetServerSideProps = async () => {
   // @TODO figure out how to get the client's IP address correctly and accurately.
@@ -28,7 +30,15 @@ export const getServerSideProps: GetServerSideProps = async () => {
     });
 
     // @TODO I don't love how we do this with 'errors' and 'data'
-    return {props: {data: response, errors: null}};
+    return {
+      props: {
+        data: response,
+        errors: null,
+        analytics: {
+          pageType: AnalyticsPageType.home,
+        },
+      },
+    };
   } catch (err) {
     console.error(err);
     return {props: {data: null, errors: [(err as Error).toString()]}};
@@ -63,6 +73,10 @@ export default function Home({
           loading="eager"
         />
         <div>Storefront API Domain: {storeDomain}</div>
+        <br />
+        <Link href="/collection">Go to Collection</Link>
+        <Link href="/product">Go to Product</Link>
+        <Link href="/search">Go to Search</Link>
       </main>
 
       <footer className={styles.footer}>
